@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ท่องโลกสัตว์เลี้ยง</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background 0.5s ease;
+            padding: 20px 0;
+        }
+
+        /* ตกแต่งธีมแต่ละหน้า */
+        .theme-1 { background: linear-gradient(135deg, #a8e6cf, #dbede3); }
+        .theme-2 { background: linear-gradient(135deg, #ffd3b6, #ffaaa5); }
+        .theme-3 { background: linear-gradient(135deg, #dcd6f7, #a6b1e1); }
+        .theme-4 { background: linear-gradient(135deg, #ffe082, #ffb74d); }
+
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .animal-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        h1 { margin-top: 10px; margin-bottom: 10px; font-size: 1.8rem; }
+        p { color: #555; line-height: 1.5; }
+        ul { text-align: left; padding-left: 20px; line-height: 1.8; color: #444; }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-3px); }
+        .btn-green { background-color: #4caf50; }
+        .btn-orange { background-color: #ff9800; }
+        .btn-purple { background-color: #9c27b0; }
+        .btn-amber { background-color: #f57f17; }
+        .btn-gray { background-color: #8d6e63; }
+    </style>
+</head>
+<body id="body-bg" class="theme-1">
+
+    <div class="card">
+        <!-- หน้าที่ 1: หน้าแรก -->
+        <div id="page1" class="page active">
+            <img class="animal-img" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&auto=format&fit=crop" alt="สัตว์เลี้ยงน่ารัก">
+            <h1 style="color: #2e7d32;">🐾 ยินดีต้อนรับสู่โลกสัตว์เลี้ยง</h1>
+            <p>เริ่มต้นการผจญภัยเรียนรู้เรื่องน่ารู้ของเหล่าเพื่อนสี่ขาไปด้วยกัน คลิกปุ่มด้านล่างเพื่อเริ่มท่องโลกสัตว์เลี้ยงได้เลย!</p>
+            <div class="nav-buttons">
+                <button class="btn btn-green" onclick="goToPage(2, 'theme-2')">ไปต่อ: ทำความรู้จักสุนัข 🐶 ➔</button>
+            </div>
+        </div>
+
+        <!-- หน้าที่ 2: สุนัข -->
+        <div id="page2" class="page">
+            <img class="animal-img" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&auto=format&fit=crop" alt="สุนัขแสนรู้">
+            <h1 style="color: #e65100;">🐶 สุนัข (Dogs)</h1>
+            <p>เพื่อนที่ซื่อสัตย์ที่สุดของมนุษย์ มีความฉลาด ร่าเริง และคอยอยู่เคียงข้างเราเสมอ</p>
+            <ul>
+                <li><strong>สายพันธุ์ยอดนิยม:</strong> โกลเด้น, ชิวาวา, ปอมเปอเรเนียน</li>
+                <li><strong>ลักษณะนิสัย:</strong> รักเจ้าของ, ชอบวิ่งเล่น, ซื่อสัตย์</li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn btn-gray" onclick="goToPage(1, 'theme-1')">⬅ ย้อนกลับ</button>
+                <button class="btn btn-orange" onclick="goToPage(3, 'theme-3')">ไปต่อ: ทำความรู้จักแมว 🐱 ➔</button>
+            </div>
+        </div>
+
+        <!-- หน้าที่ 3: แมว -->
+        <div id="page3" class="page">
+            <img class="animal-img" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&auto=format&fit=crop" alt="แมวน่ารัก">
+            <h1 style="color: #4a154b;">🐱 แมว (Cats)</h1>
+            <p>เจ้านายสุดน่ารักที่มีเอกลักษณ์เฉพาะตัว ชอบความสงบ และมีความเป็นตัวของตัวเองสูง</p>
+            <ul>
+                <li><strong>สายพันธุ์ยอดนิยม:</strong> เปอร์เซีย, สกอตติช โฟลด์, วิเชียรมาศ</li>
+                <li><strong>กิจกรรมโปรด:</strong> นอนกลางวัน, ฝนเล็บ, ส่องนกนอกหน้าต่าง</li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn btn-gray" onclick="goToPage(2, 'theme-2')">⬅ ย้อนกลับ</button>
+                <button class="btn btn-purple" onclick="goToPage(4, 'theme-4')">ไปต่อ: ทำความรู้จักแฮมสเตอร์ 🐹 ➔</button>
+            </div>
+        </div>
+
+        <!-- หน้าที่ 4: หนูแฮมสเตอร์ -->
+        <div id="page4" class="page">
+            <img class="animal-img" src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=600&auto=format&fit=crop" alt="หนูแฮมสเตอร์น่ารัก">
+            <h1 style="color: #e65100;">🐹 หนูแฮมสเตอร์ (Hamsters)</h1>
+            <p>สัตว์เลี้ยงตัวจิ๋วสุดน่ารัก เลี้ยงง่าย เหมาะกับพื้นที่จำกัด ชอบทำกิจกรรมในตอนกลางคืน</p>
+            <ul>
+                <li><strong>สายพันธุ์ยอดนิยม:</strong> ไจแอนท์, วินเทอร์ไวท์, โรโบรอฟสกี</li>
+                <li><strong>พฤติกรรมน่ารัก:</strong> ชอบวิ่งจักร, ซ่อนอาหารไว้ที่กระพุ้งแก้ม</li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn btn-gray" onclick="goToPage(3, 'theme-3')">⬅ ย้อนกลับ</button>
+                <button class="btn btn-amber" onclick="goToPage(1, 'theme-1')">กลับหน้าแรก 🏠</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageNumber, themeClass) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            document.getElementById('body-bg').className = themeClass;
+        }
+    </script>
+
+</body>
+</html>
